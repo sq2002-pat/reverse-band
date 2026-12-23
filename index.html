@@ -308,7 +308,7 @@
     }
 
     .member-visual {
-      height: 180px;
+      height: 220px;
       background: linear-gradient(135deg, #1a1a1a 0%, #2a1f1a 100%);
       display: flex;
       align-items: center;
@@ -317,11 +317,26 @@
       overflow: hidden;
     }
 
+    .member-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .member-card:hover .member-visual img {
+      transform: scale(1.05);
+    }
+
     .member-visual::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 80%, rgba(196,92,38,0.2), transparent 60%);
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 1;
     }
 
     .member-icon {
@@ -368,6 +383,20 @@
     }
 
     /* Video section */
+    .video-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .video-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .video-grid .video-wrapper.featured {
+        grid-column: 1 / -1;
+      }
+    }
+
     .video-wrapper {
       position: relative;
       border-radius: var(--radius);
@@ -380,16 +409,18 @@
     .video-wrapper video {
       width: 100%;
       display: block;
-      max-height: 70vh;
+      aspect-ratio: 16 / 9;
       object-fit: contain;
       background: #000;
+      max-height: 70vh;
     }
 
     .video-caption {
-      padding: 1rem 1.2rem;
+      padding: 0.9rem 1.2rem;
       background: var(--bg-elevated);
       font-size: 0.9rem;
       color: var(--text-muted);
+      border-top: 1px solid var(--border);
     }
 
     /* Experience */
@@ -676,7 +707,7 @@
       <article class="member-card">
         <div class="member-role">主唱</div>
         <div class="member-visual">
-          <span class="member-icon">🎤</span>
+          <img src="images/pan-zhengliang.jpg" alt="主唱 潘正良" loading="lazy">
         </div>
         <div class="member-body">
           <h3 class="member-name">潘正良</h3>
@@ -694,7 +725,7 @@
       <article class="member-card">
         <div class="member-role">主音吉他</div>
         <div class="member-visual">
-          <span class="member-icon">🎸</span>
+          <img src="images/chongzi.jpg" alt="主音吉他 虫子" loading="lazy">
         </div>
         <div class="member-body">
           <h3 class="member-name">虫子</h3>
@@ -712,7 +743,7 @@
       <article class="member-card">
         <div class="member-role">节奏吉他</div>
         <div class="member-visual">
-          <span class="member-icon">🎶</span>
+          <img src="images/zhangzhang.jpg" alt="节奏吉他 张张" loading="lazy">
         </div>
         <div class="member-body">
           <h3 class="member-name">张张</h3>
@@ -730,7 +761,7 @@
       <article class="member-card">
         <div class="member-role">架子鼓</div>
         <div class="member-visual">
-          <span class="member-icon">🥁</span>
+          <img src="images/gutai.jpg" alt="架子鼓 顾太" loading="lazy">
         </div>
         <div class="member-body">
           <h3 class="member-name">顾太</h3>
@@ -748,7 +779,7 @@
       <article class="member-card">
         <div class="member-role">贝斯 / 和声</div>
         <div class="member-visual">
-          <span class="member-icon">🎸</span>
+          <img src="images/yu-jizhong.jpg" alt="贝斯 余继中" loading="lazy">
         </div>
         <div class="member-body">
           <h3 class="member-name">余继中</h3>
@@ -772,13 +803,30 @@
     <h2 class="section-title">现场演出</h2>
     <p class="section-desc">真实舞台能量，灯光与节奏交织的瞬间。</p>
 
-    <div class="video-wrapper">
-      <div style="padding: 3rem 1.5rem; text-align: center; background: #111;">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">🎬</div>
-        <p style="color: #a0a0a0; margin-bottom: 0.5rem;">演出视频已准备就绪</p>
-        <p style="color: #666; font-size: 0.9rem;">完整视频文件较大，建议通过微信或网盘获取完整现场录像<br>页面可嵌入您自行托管的视频链接</p>
+    <div class="video-grid">
+      <div class="video-wrapper featured">
+        <video controls playsinline preload="metadata">
+          <source src="videos/perf1.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
+        <div class="video-caption">反拍乐队现场演出 · 专业舞台呈现（音乐节 / Livehouse 实况）</div>
       </div>
-      <div class="video-caption">反拍乐队现场演出 · 专业舞台呈现（含音乐节 / Livehouse 实况）</div>
+
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata">
+          <source src="videos/perf2.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
+        <div class="video-caption">反拍乐队演出片段 · 舞台能量与互动</div>
+      </div>
+
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata">
+          <source src="videos/perf3.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
+        <div class="video-caption">反拍乐队精彩瞬间 · 短片集锦</div>
+      </div>
     </div>
 
     <div style="margin-top: 2.5rem; color: var(--text-muted); font-size: 0.95rem; text-align: center;">
@@ -807,66 +855,55 @@
         <div class="exp-dot"></div>
         <div class="exp-content">
           <h4>Livehouse 驻场</h4>
-          <p>梦马 Live House · D+ Livehouse · 蓝夜 Live House · Kliveselive house · Rockparty · okokclub · HARLEY'S live show</p>
+          <p>梦马 Livehouse · D+ Livehouse · 蓝夜 Livehouse · Rockparty · HARLEY’S live show 等</p>
         </div>
       </div>
       <div class="exp-item">
         <div class="exp-dot"></div>
         <div class="exp-content">
-          <h4>商业 & 驻唱</h4>
-          <p>各类商业性演出、营业性驻唱、酒吧现场、企业活动及私人派对</p>
-        </div>
-      </div>
-      <div class="exp-item">
-        <div class="exp-dot"></div>
-        <div class="exp-content">
-          <h4>荣誉与资质</h4>
-          <p>人才艺大赛多项大奖 · 国际英皇资格 · 音乐学院考级考官 · 音乐节舞台总监</p>
+          <h4>商业演出 & 驻唱</h4>
+          <p>各类商业活动、酒吧驻唱、开场秀及企业年会演出</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer / Contact -->
+  <!-- Footer -->
   <footer class="footer" id="contact">
     <div class="footer-logo">反拍乐队</div>
     <div class="footer-en">REVERSE BAND</div>
-    <p class="footer-text">
-      专业流行摇滚演出团队<br>
-      承接 Livehouse / 音乐节 / 商业活动 / 企业年会 / 婚礼派对等各类演出合作
-    </p>
+    <p class="footer-text">流行摇滚 · 专业舞台演出<br>合作邀请 / 商务洽谈欢迎联系</p>
     <div class="footer-contact">
-      <span style="color: var(--text-muted); font-size: 0.9rem;">商务合作 / 档期咨询</span>
-      <a href="javascript:void(0)">请通过微信联系乐队负责人</a>
+      <a href="#">微信 / 电话请通过团队获取</a>
     </div>
-    <p class="copyright">© 2024–2026 反拍乐队 Reverse Band · All Rights Reserved</p>
+    <p class="copyright">© 2026 反拍乐队 Reverse Band. All rights reserved.</p>
   </footer>
 
   <script>
     // Nav scroll
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      nav.classList.toggle('scrolled', window.scrollY > 50);
     });
 
     // Mobile menu
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const overlay = document.getElementById('overlay');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    function closeMenu() {
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show');
+    });
+    overlay.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       overlay.classList.remove('show');
-    }
-
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.add('open');
-      overlay.classList.add('show');
     });
-
-    overlay.addEventListener('click', closeMenu);
-    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      overlay.classList.remove('show');
+      });
+    });
   </script>
 </body>
 </html>
