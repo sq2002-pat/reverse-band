@@ -57,10 +57,10 @@
     .member-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.35s ease; position: relative; }
     .member-card:hover { transform: translateY(-6px); border-color: rgba(196, 92, 38, 0.5); box-shadow: var(--shadow); }
     .member-role { position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.7rem; letter-spacing: 0.05em; color: var(--accent-light); z-index: 2; }
-    .member-visual { height: 220px; background: linear-gradient(135deg, #1a1a1a 0%, #2a1f1a 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .member-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.4s ease; }
-    .member-card:hover .member-visual img { transform: scale(1.05); }
-    .member-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 45%); pointer-events: none; z-index: 1; }
+    .member-visual { height: 280px; background: #111; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .member-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; transition: transform 0.4s ease; }
+    .member-card:hover .member-visual img { transform: scale(1.04); }
+    .member-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 40%); pointer-events: none; z-index: 1; }
     .member-body { padding: 1.4rem 1.3rem 1.6rem; }
     .member-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.2rem; }
     .member-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem; }
@@ -213,15 +213,24 @@
     <p class="section-desc">真实舞台能量，灯光与节奏交织的瞬间。</p>
     <div class="video-grid">
       <div class="video-wrapper featured">
-        <video controls playsinline preload="metadata"><source src="perf1.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <video controls playsinline webkit-playsinline preload="metadata" x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true">
+          <source src="perf1.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
         <div class="video-caption">反拍乐队现场演出 · 专业舞台呈现（音乐节 / Livehouse 实况）</div>
       </div>
       <div class="video-wrapper">
-        <video controls playsinline preload="metadata"><source src="perf2.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <video controls playsinline webkit-playsinline preload="metadata" x5-playsinline>
+          <source src="perf2.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
         <div class="video-caption">反拍乐队演出片段 · 舞台能量与互动</div>
       </div>
       <div class="video-wrapper">
-        <video controls playsinline preload="metadata"><source src="perf3.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <video controls playsinline webkit-playsinline preload="metadata" x5-playsinline>
+          <source src="perf3.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
         <div class="video-caption">反拍乐队精彩瞬间 · 短片集锦</div>
       </div>
     </div>
