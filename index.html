@@ -1,1 +1,262 @@
-PLACEHOLDER - will be replaced with full content in next step if needed
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="反拍乐队 Reverse Band - 流行摇滚乐队官方介绍页。主唱潘正良、主音吉他虫子、节奏吉他张张、架子鼓顾太、贝斯余继中。">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>反拍乐队 · Reverse Band</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #141414;
+      --bg-elevated: #1c1c1c;
+      --accent: #c45c26;
+      --accent-light: #e07a3d;
+      --text: #f5f5f5;
+      --text-muted: #a0a0a0;
+      --border: #2a2a2a;
+      --radius: 16px;
+      --shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem 1.5rem; background: radial-gradient(ellipse at 30% 20%, rgba(196, 92, 38, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(196, 92, 38, 0.08) 0%, transparent 40%), linear-gradient(180deg, #0a0a0a 0%, #111 100%); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.015) 2px, rgba(255,255,255,0.015) 4px); pointer-events: none; }
+    .hero-badge { display: inline-block; padding: 0.4rem 1rem; background: rgba(196, 92, 38, 0.15); border: 1px solid rgba(196, 92, 38, 0.4); border-radius: 100px; font-size: 0.8rem; letter-spacing: 0.15em; color: var(--accent-light); margin-bottom: 1.5rem; text-transform: uppercase; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.3rem; background: linear-gradient(135deg, #fff 0%, #e0e0e0 50%, #c45c26 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero .en { font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 300; letter-spacing: 0.35em; color: var(--text-muted); margin-bottom: 1.5rem; text-transform: uppercase; }
+    .hero .tagline { font-size: 1.1rem; color: var(--text-muted); max-width: 420px; margin: 0 auto 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.8rem; border-radius: 100px; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: all 0.3s ease; border: none; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 24px rgba(196, 92, 38, 0.35); }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(196, 92, 38, 0.45); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); }
+    .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.1em; }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    section { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { display: inline-block; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; font-weight: 500; }
+    .section-title { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .section-desc { color: var(--text-muted); max-width: 560px; margin-bottom: 3rem; font-size: 1.05rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .about-grid { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+    .about-text p { margin-bottom: 1.2rem; color: var(--text-muted); font-size: 1.05rem; }
+    .about-text strong { color: var(--text); font-weight: 500; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .members-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 640px) { .members-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
+    .member-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.35s ease; position: relative; }
+    .member-card:hover { transform: translateY(-6px); border-color: rgba(196, 92, 38, 0.5); box-shadow: var(--shadow); }
+    .member-role { position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.7rem; letter-spacing: 0.05em; color: var(--accent-light); z-index: 2; }
+    .member-visual { height: 220px; background: linear-gradient(135deg, #1a1a1a 0%, #2a1f1a 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .member-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.4s ease; }
+    .member-card:hover .member-visual img { transform: scale(1.05); }
+    .member-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 45%); pointer-events: none; z-index: 1; }
+    .member-body { padding: 1.4rem 1.3rem 1.6rem; }
+    .member-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .member-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+    .member-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; background: rgba(196, 92, 38, 0.12); color: var(--accent-light); border-radius: 4px; }
+    .member-bio { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
+    .video-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .video-grid { grid-template-columns: 1fr 1fr; } .video-grid .video-wrapper.featured { grid-column: 1 / -1; } }
+    .video-wrapper { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .video-wrapper video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: contain; background: #000; max-height: 70vh; }
+    .video-caption { padding: 0.9rem 1.2rem; background: var(--bg-elevated); font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+    .exp-list { display: flex; flex-direction: column; gap: 1rem; }
+    .exp-item { display: flex; gap: 1rem; padding: 1.2rem 1.4rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; align-items: flex-start; }
+    .exp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-top: 0.45rem; flex-shrink: 0; }
+    .exp-content h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .exp-content p { font-size: 0.9rem; color: var(--text-muted); }
+    .footer { background: var(--bg-elevated); border-top: 1px solid var(--border); padding: 4rem 1.5rem 3rem; text-align: center; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem; letter-spacing: 0.08em; }
+    .footer-en { font-size: 0.85rem; letter-spacing: 0.25em; color: var(--text-muted); margin-bottom: 2rem; }
+    .footer-text { color: var(--text-muted); max-width: 400px; margin: 0 auto 2rem; font-size: 0.95rem; }
+    .footer-contact { display: flex; flex-direction: column; gap: 0.6rem; align-items: center; margin-bottom: 2.5rem; }
+    .footer-contact a { color: var(--accent-light); text-decoration: none; font-size: 0.95rem; }
+    .copyright { font-size: 0.8rem; color: #666; }
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(10,10,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+    .nav.scrolled { border-bottom-color: var(--border); }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--text); text-decoration: none; }
+    .nav-links { display: none; gap: 1.5rem; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent-light); }
+    .menu-btn { display: block; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; padding: 0.3rem; }
+    @media (min-width: 768px) { .menu-btn { display: none; } }
+    .mobile-menu { position: fixed; top: 0; right: -100%; width: 75%; max-width: 300px; height: 100%; background: var(--bg-elevated); z-index: 200; padding: 5rem 1.5rem 2rem; transition: right 0.3s ease; border-left: 1px solid var(--border); }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a { display: block; padding: 1rem 0; color: var(--text); text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid var(--border); }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 auto; max-width: 200px; }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">反拍 · Reverse</a>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#members">成员</a>
+      <a href="#performance">演出</a>
+      <a href="#contact">合作</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">关于乐队</a>
+    <a href="#members" class="mobile-link">成员介绍</a>
+    <a href="#performance" class="mobile-link">现场演出</a>
+    <a href="#experience" class="mobile-link">演出经历</a>
+    <a href="#contact" class="mobile-link">商务合作</a>
+  </div>
+  <header class="hero">
+    <div class="hero-badge">Pop Rock Band</div>
+    <h1>反拍乐队</h1>
+    <p class="en">Reverse Band</p>
+    <p class="tagline">以旋律为骨，以节奏为魂<br>在舞台上点燃每一刻情绪</p>
+    <div class="hero-cta">
+      <a href="#performance" class="btn btn-primary">观看演出</a>
+      <a href="#members" class="btn btn-outline">认识成员</a>
+    </div>
+    <div class="scroll-hint">下滑了解更多 ↓</div>
+  </header>
+  <section id="about">
+    <div class="section-label">About the Band</div>
+    <h2 class="section-title">我们是谁</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>反拍乐队</strong>（Reverse Band）是一支专注于<strong>流行摇滚</strong>风格的专业演出乐队。</p>
+        <p>从商业驻唱到大型音乐节舞台，从 Livehouse 到户外开场秀，我们始终以扎实的演奏功底与强烈的舞台感染力，为现场观众带来高质量的音乐体验。</p>
+        <p>乐队成员均具备多年专业演出经验，擅长流行、摇滚、民谣、布鲁斯、雷鬼等多种风格，能够根据活动需求灵活调整曲目与表现力。</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">核心成员</div></div>
+        <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">年演出经验</div></div>
+        <div class="stat-card"><div class="stat-num">多</div><div class="stat-label">风格覆盖</div></div>
+        <div class="stat-card"><div class="stat-num">Live</div><div class="stat-label">舞台为主</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <section id="members">
+    <div class="section-label">The Members</div>
+    <h2 class="section-title">成员介绍</h2>
+    <p class="section-desc">每一位成员都带来独特的音乐语言与舞台能量，共同构成反拍的完整声音。</p>
+    <div class="members-grid">
+      <article class="member-card">
+        <div class="member-role">主唱</div>
+        <div class="member-visual"><img src="images/pan-zhengliang.jpg" alt="主唱 潘正良" loading="lazy"></div>
+        <div class="member-body">
+          <h3 class="member-name">潘正良</h3>
+          <p class="member-meta">29 岁 · 国语 / 粤语</p>
+          <div class="member-tags"><span class="tag">流行</span><span class="tag">摇滚</span><span class="tag">民谣</span></div>
+          <p class="member-bio">2017 年起参与各类商业性演出与营业性驻唱，拥有丰富跟大编乐队演唱经验。舞台表现力出色，互动话术流利，控场能力强。</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <div class="member-role">主音吉他</div>
+        <div class="member-visual"><img src="images/chongzi.jpg" alt="主音吉他 虫子" loading="lazy"></div>
+        <div class="member-body">
+          <h3 class="member-name">虫子</h3>
+          <p class="member-meta">34 岁 · 多乐器</p>
+          <div class="member-tags"><span class="tag">摇滚</span><span class="tag">流行</span><span class="tag">Jazz</span></div>
+          <p class="member-bio">精通木吉他、电吉他、贝斯、架子鼓。2014 年获新周浦人才艺大赛最佳潜力奖、优秀歌手、最佳人气歌手。曾担任地平线乐队、江湖边乐队主音吉他手，2021 年水晶葡萄音乐节主音吉他手。</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <div class="member-role">节奏吉他</div>
+        <div class="member-visual"><img src="images/zhangzhang.jpg" alt="节奏吉他 张张" loading="lazy"></div>
+        <div class="member-body">
+          <h3 class="member-name">张张</h3>
+          <p class="member-meta">29 岁</p>
+          <div class="member-tags"><span class="tag">流行</span><span class="tag">摇滚</span><span class="tag">布鲁斯</span></div>
+          <p class="member-bio">曾担任虹乐队吉他手、小熊伴嫁乐队贝斯手。2016 年「vediostyle」歌手大赛铜奖，2019 年「星光歌友会」先进个人奖。参与歌曲《最美是你》吉他录制。</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <div class="member-role">架子鼓</div>
+        <div class="member-visual"><img src="images/gutai.jpg" alt="架子鼓 顾太" loading="lazy"></div>
+        <div class="member-body">
+          <h3 class="member-name">顾太</h3>
+          <p class="member-meta">36 岁</p>
+          <div class="member-tags"><span class="tag">流行</span><span class="tag">摇滚</span><span class="tag">民谣</span></div>
+          <p class="member-bio">2007 年起担任多个知名原创乐队鼓手。参加国内外大师培训班，2015 年获国际英皇爵士、吉他教师资格证。2016 年至今担任中国音乐学院、星海音乐学院、英皇国际社会艺术水平考级考官及多场音乐节舞台总监。</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <div class="member-role">贝斯 / 和声</div>
+        <div class="member-visual"><img src="images/yu-jizhong.jpg" alt="贝斯 余继中" loading="lazy"></div>
+        <div class="member-body">
+          <h3 class="member-name">余继中</h3>
+          <p class="member-meta">32 岁</p>
+          <div class="member-tags"><span class="tag">流行</span><span class="tag">摇滚</span><span class="tag">雷鬼</span></div>
+          <p class="member-bio">2018 年在赤傑然乐团担任吉他手，2021 年离开后于 2022 年成立 18 公里乐队，持续参与各类大小音乐节演出。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <section id="performance">
+    <div class="section-label">Live Performance</div>
+    <h2 class="section-title">现场演出</h2>
+    <p class="section-desc">真实舞台能量，灯光与节奏交织的瞬间。</p>
+    <div class="video-grid">
+      <div class="video-wrapper featured">
+        <video controls playsinline preload="metadata"><source src="videos/perf1.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <div class="video-caption">反拍乐队现场演出 · 专业舞台呈现（音乐节 / Livehouse 实况）</div>
+      </div>
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata"><source src="videos/perf2.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <div class="video-caption">反拍乐队演出片段 · 舞台能量与互动</div>
+      </div>
+      <div class="video-wrapper">
+        <video controls playsinline preload="metadata"><source src="videos/perf3.mp4" type="video/mp4">您的浏览器不支持视频播放。</video>
+        <div class="video-caption">反拍乐队精彩瞬间 · 短片集锦</div>
+      </div>
+    </div>
+    <div style="margin-top: 2.5rem; color: var(--text-muted); font-size: 0.95rem; text-align: center;">
+      <p>更多完整演出视频可联系乐队获取</p>
+      <p style="margin-top: 0.5rem; font-size: 0.85rem;">（包含大型音乐节、Livehouse 驻场及商业活动实况）</p>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">演出经历</h2>
+    <p class="section-desc">从 Livehouse 到音乐节，我们始终在路上。</p>
+    <div class="exp-list">
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-content"><h4>音乐节 & 户外舞台</h4><p>水晶葡萄音乐节 · 贵州村 BA 开场秀音乐节常驻 · 多场大型户外活动</p></div></div>
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-content"><h4>Livehouse 驻场</h4><p>梦马 Livehouse · D+ Livehouse · 蓝夜 Livehouse · Rockparty · HARLEY’S live show 等</p></div></div>
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-content"><h4>商业演出 & 驻唱</h4><p>各类商业活动、酒吧驻唱、开场秀及企业年会演出</p></div></div>
+    </div>
+  </section>
+  <footer class="footer" id="contact">
+    <div class="footer-logo">反拍乐队</div>
+    <div class="footer-en">REVERSE BAND</div>
+    <p class="footer-text">流行摇滚 · 专业舞台演出<br>合作邀请 / 商务洽谈欢迎联系</p>
+    <div class="footer-contact"><a href="#">微信 / 电话请通过团队获取</a></div>
+    <p class="copyright">© 2026 反拍乐队 Reverse Band. All rights reserved.</p>
+  </footer>
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+    menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('open'); overlay.classList.toggle('show'); });
+    overlay.addEventListener('click', () => { mobileMenu.classList.remove('open'); overlay.classList.remove('show'); });
+    document.querySelectorAll('.mobile-link').forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.remove('open'); overlay.classList.remove('show'); }); });
+  </script>
+</body>
+</html>
